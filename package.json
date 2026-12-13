@@ -1,0 +1,26 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "HTML form generator",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Grinik767/react-urfu-project-81.git"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Grinik767/react-urfu-project-81/issues"
+  },
+  "homepage": "https://github.com/Grinik767/react-urfu-project-81#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
