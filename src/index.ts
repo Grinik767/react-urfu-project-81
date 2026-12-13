@@ -1,3 +1,1 @@
-export { default as Tag } from './tag.js';
-
-export default class HexletCode {}
+export { default } from './hexlet-code.js';

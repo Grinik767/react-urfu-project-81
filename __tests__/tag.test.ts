@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Tag } from '../src/index.js';
+import Tag from '../src/tag.js';
 
 describe('Tag', () => {
   it.each(['br', 'BR', 'hr'])('renders %s without a closing tag', (name) => {
