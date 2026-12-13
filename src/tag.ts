@@ -17,12 +17,12 @@ const voidTags = new Set([
   'wbr',
 ]);
 
+export function escapeHtmlText(value: string): string {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
 function escapeAttribute(value: string | number): string {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
+  return escapeHtmlText(String(value)).replaceAll('"', '&quot;');
 }
 
 export default class Tag {

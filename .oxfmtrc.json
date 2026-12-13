@@ -1,4 +1,5 @@
 {
   "singleQuote": true,
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "ignorePatterns": ["__tests__/__fixtures__/**"]
 }
