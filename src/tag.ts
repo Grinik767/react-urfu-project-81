@@ -1,8 +1,20 @@
 type TagAttributes = Readonly<Record<string, string | number>>;
 
 const voidTags = new Set([
-  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
-  'meta', 'param', 'source', 'track', 'wbr',
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'param',
+  'source',
+  'track',
+  'wbr',
 ]);
 
 function escapeAttribute(value: string | number): string {
@@ -21,8 +33,9 @@ export default class Tag {
   ) {}
 
   toString(): string {
-    const attributes = Object.entries(this.attributes)
-      .map(([name, value]) => `${name}="${escapeAttribute(value)}"`);
+    const attributes = Object.entries(this.attributes).map(
+      ([name, value]) => `${name}="${escapeAttribute(value)}"`,
+    );
     const openingTag = `<${[this.name, ...attributes].join(' ')}>`;
 
     if (voidTags.has(this.name.toLowerCase())) {

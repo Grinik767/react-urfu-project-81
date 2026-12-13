@@ -5,9 +5,15 @@
   "private": true,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
+    "lint": "oxlint src __tests__ vitest.config.ts && oxfmt --check src __tests__ vitest.config.ts",
+    "format": "oxfmt src __tests__ vitest.config.ts",
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage",
     "prepack": "npm run build"
   },
   "repository": {
@@ -21,6 +27,10 @@
   },
   "homepage": "https://github.com/Grinik767/react-urfu-project-81#readme",
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "@vitest/coverage-v8": "^5.1.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
