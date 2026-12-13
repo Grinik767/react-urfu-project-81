@@ -40,8 +40,9 @@ import HexletCode from '@hexlet/code';
 
 const template = { name: 'rob', job: 'hexlet' };
 const form = HexletCode.formFor(template, { url: '/users' }, (f) => {
-  f.input('name', { class: 'user-input' });
-  f.input('job', { as: 'textarea', rows: 5 });
+  f.input('name', { id: 'name', class: 'user-input' });
+  f.input('job', { as: 'textarea', id: 'job', rows: 5 });
+  f.submit('Сохранить');
 });
 
 console.log(form);
@@ -49,8 +50,11 @@ console.log(form);
 
 ```html
 <form action="/users" method="post">
-  <input name="name" type="text" value="rob" class="user-input">
-  <textarea cols="20" rows="5" name="job">hexlet</textarea>
+  <label for="name">Name</label>
+  <input name="name" type="text" value="rob" id="name" class="user-input">
+  <label for="job">Job</label>
+  <textarea cols="20" rows="5" name="job" id="job">hexlet</textarea>
+  <input type="submit" value="Сохранить">
 </form>
 ```
 
