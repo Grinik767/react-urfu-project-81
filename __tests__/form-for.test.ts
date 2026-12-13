@@ -11,13 +11,13 @@ function readFixture(name: string): string {
 describe('HexletCode.formFor', () => {
   it('renders an empty POST form with the default action', () => {
     expect(HexletCode.formFor(template, {}, () => {})).toBe(
-      '<form action="#" method="post"></form>',
+      '<form method="post" action="#"></form>',
     );
   });
 
   it('uses the supplied URL as the form action', () => {
     expect(HexletCode.formFor(template, { url: '/users' }, () => {})).toBe(
-      '<form action="/users" method="post"></form>',
+      '<form method="post" action="/users"></form>',
     );
   });
 
@@ -61,7 +61,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="get"><label for="name">Name</label><input name="name" type="search" value="rob"></form>',
+      '<form method="get" action="#"><label for="name">Name</label><input name="name" type="search" value="rob"></form>',
     );
   });
 
@@ -72,7 +72,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post"><label for="text">Text</label><input name="text" type="text" value="&lt;/textarea&gt;&amp;&quot;"><label for="text">Text</label><textarea cols="20" rows="40" name="text">&lt;/textarea&gt;&amp;"</textarea></form>',
+      '<form method="post" action="#"><label for="text">Text</label><input name="text" type="text" value="&lt;/textarea&gt;&amp;&quot;"><label for="text">Text</label><textarea cols="20" rows="40" name="text">&lt;/textarea&gt;&amp;"</textarea></form>',
     );
   });
 
@@ -83,7 +83,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post"><label for="count">Count</label><input name="count" type="text" value="0"><label for="notes">Notes</label><textarea cols="20" rows="40" name="notes"></textarea></form>',
+      '<form method="post" action="#"><label for="count">Count</label><input name="count" type="text" value="0"><label for="notes">Notes</label><textarea cols="20" rows="40" name="notes"></textarea></form>',
     );
   });
 
@@ -93,8 +93,20 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post"><label for="user-name">Name&amp;role</label><input name="name&amp;role" type="text" value="rob" id="user-name"></form>',
+      '<form method="post" action="#"><label for="user-name">Name&amp;role</label><input name="name&amp;role" type="text" value="rob" id="user-name"></form>',
     );
+  });
+
+  it('uses label and labelHtml to customize the label', () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.input('name', {
+        label: 'User',
+        labelHtml: { class: 'form-label', id: 'name-label' },
+      });
+      f.submit('Ok');
+    });
+
+    expect(form).toBe(readFixture('custom-label'));
   });
 
   it('renders a submit button with the default text Save', () => {
@@ -114,7 +126,7 @@ describe('HexletCode.formFor', () => {
     });
 
     expect(form).toBe(
-      '<form action="#" method="post"><input type="submit" value="Wow"><label for="name">Name</label><input name="name" type="text" value="rob"></form>',
+      '<form method="post" action="#"><input type="submit" value="Wow"><label for="name">Name</label><input name="name" type="text" value="rob"></form>',
     );
   });
 

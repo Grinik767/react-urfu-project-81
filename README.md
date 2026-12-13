@@ -49,7 +49,7 @@ console.log(form);
 ```
 
 ```html
-<form action="/users" method="post">
+<form method="post" action="/users">
   <label for="name">Name</label>
   <input name="name" type="text" value="rob" id="name" class="user-input">
   <label for="job">Job</label>
@@ -57,6 +57,8 @@ console.log(form);
   <input type="submit" value="Сохранить">
 </form>
 ```
+
+Опция `label` задаёт текст подписи поля, а `labelHtml` добавляет атрибуты к тегу `<label>`.
 
 ---
 

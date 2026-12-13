@@ -7,8 +7,12 @@ function renderInput(input: FormInput): string {
   }
 
   const { name, value, attributes } = input;
-  const labelText = name.charAt(0).toUpperCase() + name.slice(1);
-  const label = new Tag('label', { for: attributes.id ?? name }, escapeHtmlText(labelText));
+  const labelText = input.labelText ?? name.charAt(0).toUpperCase() + name.slice(1);
+  const label = new Tag(
+    'label',
+    { for: attributes.id ?? name, ...input.labelAttributes },
+    escapeHtmlText(labelText),
+  );
   const field =
     input.type === 'textarea'
       ? new Tag('textarea', { cols: 20, rows: 40, name, ...attributes }, escapeHtmlText(value))
@@ -19,5 +23,5 @@ function renderInput(input: FormInput): string {
 
 export default function renderForm({ url, method, inputs }: Form): string {
   const content = inputs.map(renderInput).join('');
-  return new Tag('form', { action: url, method }, content).toString();
+  return new Tag('form', { method, action: url }, content).toString();
 }
