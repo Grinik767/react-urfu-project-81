@@ -5,6 +5,12 @@
   "private": true,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "files": [
     "dist"
   ],
@@ -14,7 +20,7 @@
     "format": "oxfmt src __tests__ vitest.config.ts",
     "test": "vitest run",
     "test-coverage": "vitest run --coverage",
-    "prepack": "npm run build"
+    "prepare": "npm run build"
   },
   "repository": {
     "type": "git",

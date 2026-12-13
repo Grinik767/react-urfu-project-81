@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
+import HexletCode from '@hexlet/code';
 import { describe, expect, it, vi } from 'vitest';
-import HexletCode from '../src/index.js';
 
 const template = { name: 'rob', job: 'hexlet', gender: 'm' };
 
